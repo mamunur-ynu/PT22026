@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A fictional software developer CV for Professional Training Homework 3, styled as a traditional academic resume.">
+  <meta name="color-scheme" content="light">
+  <title>Alex Morgan | Junior Software Developer</title>
+  <style>
+    /* Traditional serif CV: centred identity, section rules and aligned dates. */
+    :root { --ink:#111; --paper:#fff; --muted:#474747; --link:#28627a; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#eeefef; color:var(--ink); font:17px/1.38 "Times New Roman",Times,serif; }
+    a { color:var(--link); text-underline-offset:2px; overflow-wrap:anywhere; }
+    a:hover { text-decoration-thickness:2px; }
+    :focus-visible { outline:2px solid var(--link); outline-offset:4px; }
+    .skip-link { position:absolute; top:-100px; left:16px; padding:10px 16px; background:white; z-index:2; }
+    .skip-link:focus { top:16px; }
+    .topbar { max-width:960px; margin:24px auto 15px; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:0 3px; font:12px/1.4 Arial,Helvetica,sans-serif; color:var(--muted); }
+    .print-button { border:1px solid #b9b9b9; border-radius:5px; padding:10px 17px; background:white; color:var(--ink); font:600 12px/1.4 Arial,Helvetica,sans-serif; cursor:pointer; transition:background .15s ease; }
+    .print-button:hover { background:#f5f5f5; }
+    .cv { max-width:960px; margin:0 auto 32px; padding:38px 66px 40px; background:var(--paper); border:1px solid #dedede; box-shadow:0 8px 32px #00000006; }
+    .identity { text-align:center; margin-bottom:27px; }
+    h1 { font-size:32px; line-height:1.13; margin:0 0 7px; font-weight:700; letter-spacing:.015em; }
+    .contact { display:flex; flex-wrap:wrap; justify-content:center; gap:0; font-style:normal; font-size:14px; line-height:1.5; }
+    .contact span + span::before { content:" | "; white-space:pre; padding:0 3px; }
+    .role { font-size:15px; font-style:italic; margin:5px 0 0; }
+    .summary { font-size:15px; margin:11px auto 0; max-width:87ch; line-height:1.38; }
+    .section { margin-top:17px; }
+    h2 { margin:0 0 6px; padding-bottom:1px; border-bottom:1px solid #111; font-size:18px; font-weight:700; line-height:1.2; text-transform:uppercase; }
+    article + article { margin-top:11px; }
+    .entry-heading, .entry-subheading { display:flex; justify-content:space-between; align-items:baseline; gap:16px; }
+    h3 { font-size:17px; line-height:1.3; font-weight:700; margin:0; }
+    .location { font-size:16px; font-weight:700; white-space:nowrap; }
+    .entry-subheading { font-style:italic; margin-top:2px; }
+    .qualification { margin:0; font-size:16px; }
+    .date { font-size:15px; white-space:nowrap; }
+    .education-note { font-size:15px; margin:4px 0 0; }
+    .details { padding-left:18px; margin:5px 0 0; font-size:15px; line-height:1.4; }
+    .details li { margin-top:3px; padding-left:1px; }
+    .project-stack { font-style:italic; font-size:15px; margin:2px 0 3px; }
+    .languages { margin:0; font-size:15px; }
+    .skill-list { margin:3px 0 0; padding-left:18px; font-size:15px; }
+    .skill-list li { padding-left:1px; margin-top:3px; }
+    .fiction-note { border-top:1px solid #c9c9c9; margin:20px 0 0; padding-top:8px; font-size:11px; line-height:1.4; color:var(--muted); }
+    @media screen and (max-width:760px) {
+      .topbar { margin:16px; font-size:11px; }
+      .print-button { padding:9px 12px; font-size:11px; }
+      .cv { margin:0 10px 24px; padding:30px 23px; }
+      h1 { font-size:29px; }
+      .contact { font-size:13px; }
+      .contact span:first-child { flex-basis:100%; }
+      .contact span:nth-child(2)::before { content:none; }
+      .summary { text-align:left; font-size:15px; margin-top:14px; }
+      .identity { margin-bottom:23px; }
+      .entry-heading, .entry-subheading { flex-direction:column; gap:2px; }
+      .location { font-size:14px; font-weight:400; }
+      h2 { font-size:17px; }
+      h3 { font-size:16px; }
+      .qualification { font-size:15px; }
+      .date { font-size:14px; }
+      .details { line-height:1.48; }
+    }
+    @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+    @page { size:A4; margin:13mm 16mm; }
+    @media print {
+      body { background:white; color:black; font:11pt/1.25 "Times New Roman",Times,serif; }
+      .topbar,.skip-link { display:none !important; }
+      .cv { max-width:none; margin:0; padding:0; border:0; box-shadow:none; }
+      .identity { margin-bottom:15pt; }
+      h1 { font-size:23pt; margin-bottom:5pt; }
+      .contact { font-size:10pt; }
+      .role { font-size:10.5pt; margin-top:3pt; }
+      .summary { font-size:10.5pt; line-height:1.3; margin-top:7pt; }
+      .section { margin-top:10pt; }
+      h2 { font-size:11.5pt; margin-bottom:4pt; padding-bottom:1pt; break-after:avoid; }
+      h3 { font-size:11pt; }
+      .location { font-size:10.5pt; }
+      .entry-heading,.entry-subheading { display:flex; flex-direction:row; gap:10pt; }
+      .qualification { font-size:10.5pt; }
+      .date { font-size:10pt; }
+      .education-note,.project-stack,.languages { font-size:10.5pt; }
+      .education-note { margin-top:3pt; }
+      .details,.skill-list { font-size:10.5pt; line-height:1.3; margin-top:3pt; padding-left:12pt; }
+      .details li,.skill-list li { margin-top:2pt; }
+      article { break-inside:avoid; }
+      article + article { margin-top:7pt; }
+      .fiction-note { margin-top:12pt; padding-top:5pt; font-size:8pt; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#cv">Skip to CV</a>
+  <div class="topbar">
+    <span>Professional Training / Homework 3 / Fictional CV</span>
+    <button class="print-button" type="button" onclick="window.print()">Print / Save PDF</button>
+  </div>
+  <main class="cv" id="cv">
+    <header class="identity">
+      <h1>ALEX MORGAN</h1>
+      <address class="contact" aria-label="Fictional contact details">
+        <span>+00 000 000 0000</span>
+        <span><a href="mailto:alex@example.com">alex@example.com</a></span>
+        <span>Harbor City</span>
+      </address>
+      <p class="role">Junior Software Developer</p>
+      <p class="summary">Computer science student focused on Python applications and accessible web interfaces. Builds practical data tools with clear input validation, interactive charts and automated tests. Seeking a junior software development role in a collaborative team.</p>
+    </header>
+
+    <section class="section" aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      <article>
+        <div class="entry-heading"><h3>Northbridge Institute of Technology</h3><span class="location">Harbor City</span></div>
+        <div class="entry-subheading"><p class="qualification">BSc in Computer Science</p><span class="date">2023 - 2027 (expected)</span></div>
+        <p class="education-note">Coursework: Software Engineering, Databases, Web Development and Machine Learning.</p>
+      </article>
+      <article>
+        <div class="entry-heading"><h3>Cedar Coast College</h3><span class="location">Cedar Bay</span></div>
+        <div class="entry-subheading"><p class="qualification">Diploma in Computing Foundations</p><span class="date">2021 - 2023</span></div>
+        <p class="education-note">Coursework: Programming Fundamentals, Computer Systems and Database Design.</p>
+      </article>
+    </section>
+
+    <section class="section" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <article>
+        <div class="entry-heading"><h3>Fernline Digital Studio</h3><span class="location">Harbor City</span></div>
+        <div class="entry-subheading"><p class="qualification">Software Development Intern</p><span class="date">June 2026 - August 2026</span></div>
+        <ul class="details">
+          <li>Developed responsive dashboard pages using semantic HTML, CSS and JavaScript, including keyboard navigation and mobile layouts.</li>
+          <li>Built Python checks for missing values and duplicate records, with clear error messages for CSV imports.</li>
+          <li>Added regression tests and setup documentation; reviewed changes with teammates through Git branches.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="section" aria-labelledby="languages-title">
+      <h2 id="languages-title">Languages</h2>
+      <p class="languages">English (Fluent), Spanish (Intermediate).</p>
+    </section>
+
+    <section class="section" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <article>
+        <div class="entry-heading"><h3>GreenShelf - Inventory Planner</h3><span class="date">2026</span></div>
+        <p class="project-stack">Python, Streamlit, pandas, Plotly</p>
+        <ul class="details">
+          <li>Created an inventory dashboard with stock filters, low-stock alerts and downloadable CSV summaries.</li>
+          <li>Separated data validation from the interface and tested invalid uploads before displaying results.</li>
+        </ul>
+      </article>
+      <article>
+        <div class="entry-heading"><h3>StudyFlow - Study Planner</h3><span class="date">2025</span></div>
+        <p class="project-stack">HTML, CSS, JavaScript</p>
+        <ul class="details">
+          <li>Built a responsive task planner with browser-based storage, deadline filters and a printable weekly view.</li>
+          <li>Used labelled controls, visible keyboard focus and reduced-motion support for accessible interaction.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="section" aria-labelledby="skills-title">
+      <h2 id="skills-title">Technical Skills</h2>
+      <ul class="skill-list">
+        <li><strong>Programming:</strong> Python, JavaScript, SQL, HTML5, CSS3.</li>
+        <li><strong>Frameworks and data:</strong> Streamlit, Flask, pandas, scikit-learn, Plotly.</li>
+        <li><strong>Tools and practices:</strong> Git, GitHub, VS Code, pytest, responsive design and semantic HTML.</li>
+      </ul>
+    </section>
+
+    <footer><p class="fiction-note">Academic exercise: all identity, contact, education, employer, project and experience details in this CV are fictional.</p></footer>
+  </main>
+</body>
+</html>
