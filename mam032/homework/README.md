@@ -2,6 +2,8 @@
 
 Open `index.html` directly in a browser. No build, installation or internet connection is required. Choose **Print / Save PDF** to open the browser print dialog. For the intended layout, select A4 paper, 100% scale and disable browser headers and footers.
 
+The `git-practice/` folder preserves the earlier Git exercise files separately from the midterm application.
+
 ## Current design
 
 The current layout follows the English pages of the supplied CV reference:
