@@ -1,0 +1,459 @@
+{
+  "classification": {
+    "samples": 85,
+    "accuracy": 0.8118,
+    "macro": {
+      "precision": 0.8289,
+      "recall": 0.7948,
+      "f1": 0.8037
+    },
+    "per_class": {
+      "Building": {
+        "precision": 0.8571,
+        "recall": 0.6,
+        "f1": 0.7059,
+        "support": 10
+      },
+      "Classroom Equipment": {
+        "precision": 1.0,
+        "recall": 0.8889,
+        "f1": 0.9412,
+        "support": 9
+      },
+      "Electrical": {
+        "precision": 0.85,
+        "recall": 0.9444,
+        "f1": 0.8947,
+        "support": 18
+      },
+      "Furniture": {
+        "precision": 0.8,
+        "recall": 0.8,
+        "f1": 0.8,
+        "support": 10
+      },
+      "Network": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8889,
+        "support": 10
+      },
+      "Other": {
+        "precision": 0.4167,
+        "recall": 0.625,
+        "f1": 0.5,
+        "support": 8
+      },
+      "Plumbing": {
+        "precision": 0.8889,
+        "recall": 0.8,
+        "f1": 0.8421,
+        "support": 10
+      },
+      "Sanitation": {
+        "precision": 0.8182,
+        "recall": 0.9,
+        "f1": 0.8571,
+        "support": 10
+      }
+    },
+    "confusion": {
+      "Building": {
+        "Building": 6,
+        "Plumbing": 1,
+        "Other": 2,
+        "Furniture": 1
+      },
+      "Classroom Equipment": {
+        "Classroom Equipment": 8,
+        "Other": 1
+      },
+      "Electrical": {
+        "Electrical": 17,
+        "Sanitation": 1
+      },
+      "Furniture": {
+        "Furniture": 8,
+        "Other": 1,
+        "Building": 1
+      },
+      "Network": {
+        "Network": 8,
+        "Other": 1,
+        "Electrical": 1
+      },
+      "Other": {
+        "Other": 5,
+        "Electrical": 2,
+        "Furniture": 1
+      },
+      "Plumbing": {
+        "Plumbing": 8,
+        "Other": 1,
+        "Sanitation": 1
+      },
+      "Sanitation": {
+        "Sanitation": 9,
+        "Other": 1
+      }
+    },
+    "labels": [
+      "Building",
+      "Classroom Equipment",
+      "Electrical",
+      "Furniture",
+      "Network",
+      "Other",
+      "Plumbing",
+      "Sanitation"
+    ],
+    "sub_category_accuracy": 0.8,
+    "priority_agreement": 0.4706,
+    "priority": {
+      "levels": [
+        "low",
+        "medium",
+        "high",
+        "urgent"
+      ],
+      "agreement": 0.4706,
+      "urgent": {
+        "precision": 0.5417,
+        "recall": 0.9286,
+        "f1": 0.6842,
+        "support": 14
+      },
+      "confusion": {
+        "low": {
+          "medium": 3,
+          "urgent": 2,
+          "high": 3,
+          "low": 2
+        },
+        "medium": {
+          "high": 10,
+          "medium": 16,
+          "urgent": 4,
+          "low": 6
+        },
+        "high": {
+          "high": 9,
+          "medium": 9,
+          "urgent": 5,
+          "low": 2
+        },
+        "urgent": {
+          "urgent": 13,
+          "high": 1
+        }
+      }
+    },
+    "wrong": [
+      {
+        "text": "The extension board provided in the room is burnt and smells of plastic",
+        "expected": "Electrical",
+        "predicted": "Sanitation",
+        "confidence": 0.278
+      },
+      {
+        "text": "I cannot access the university website from the hostel network",
+        "expected": "Network",
+        "predicted": "Other",
+        "confidence": 0.17
+      },
+      {
+        "text": "The ethernet socket in the lab is dead, so the desktop has no network",
+        "expected": "Network",
+        "predicted": "Electrical",
+        "confidence": 0.333
+      },
+      {
+        "text": "There is no water supply in building 2 since this morning",
+        "expected": "Plumbing",
+        "predicted": "Other",
+        "confidence": 0.193
+      },
+      {
+        "text": "The water from the tap is brown and smells bad",
+        "expected": "Plumbing",
+        "predicted": "Sanitation",
+        "confidence": 0.394
+      },
+      {
+        "text": "The study table is wobbling because one leg is loose",
+        "expected": "Furniture",
+        "predicted": "Other",
+        "confidence": 0.208
+      },
+      {
+        "text": "The window handle is broken so the window cannot be closed",
+        "expected": "Furniture",
+        "predicted": "Building",
+        "confidence": 0.325
+      },
+      {
+        "text": "Used masks and bottles are piling up near the entrance of building 5",
+        "expected": "Sanitation",
+        "predicted": "Other",
+        "confidence": 0.189
+      },
+      {
+        "text": "Part of the roof in the corridor leaks when it rains",
+        "expected": "Building",
+        "predicted": "Plumbing",
+        "confidence": 0.373
+      },
+      {
+        "text": "The floor tiles near the entrance are loose and someone could trip",
+        "expected": "Building",
+        "predicted": "Other",
+        "confidence": 0.171
+      },
+      {
+        "text": "The balcony railing of building 6 is loose and unsafe",
+        "expected": "Building",
+        "predicted": "Other",
+        "confidence": 0.188
+      },
+      {
+        "text": "The door frame of the lab is cracked and the door does not close",
+        "expected": "Building",
+        "predicted": "Furniture",
+        "confidence": 0.369
+      },
+      {
+        "text": "The lab printer shows a paper jam error even after clearing it",
+        "expected": "Classroom Equipment",
+        "predicted": "Other",
+        "confidence": 0.133
+      },
+      {
+        "text": "The bicycle parking area has no lights and bikes were stolen last week",
+        "expected": "Other",
+        "predicted": "Electrical",
+        "confidence": 0.245
+      },
+      {
+        "text": "The gym equipment is rusty and one treadmill belt is torn",
+        "expected": "Other",
+        "predicted": "Furniture",
+        "confidence": 0.369
+      },
+      {
+        "text": "The water dispenser in the library is not heating water",
+        "expected": "Other",
+        "predicted": "Electrical",
+        "confidence": 0.239
+      }
+    ]
+  },
+  "retrieval": {
+    "queries": 22,
+    "index_size": 85,
+    "exact_at_1": 0.9545,
+    "topic_at_1": 1.0,
+    "recall_at_k": 1.0,
+    "k": 3,
+    "mrr": 0.9697,
+    "details": [
+      {
+        "query": "socket gives a shock when I plug the charger",
+        "expected": "The plug point in the study room gives a small electric shock when touched",
+        "top1": "The power socket next to my bed sparks when I plug in my charger",
+        "score": 0.6816,
+        "exact": false,
+        "topic": true,
+        "rank": 3
+      },
+      {
+        "query": "no power in the whole floor",
+        "expected": "There is no electricity in the whole second floor since this morning",
+        "top1": "There is no electricity in the whole second floor since this morning",
+        "score": 0.7576,
+        "exact": true,
+        "topic": true,
+        "rank": 1
+      },
+      {
+        "query": "lamp above the desk is dark",
+        "expected": "The light above my desk has been flickering for three days and now it is completely dark",
+        "top1": "The light above my desk has been flickering for three days and now it is completely dark",
+        "score": 0.7373,
+        "exact": true,
+        "topic": true,
+        "rank": 1
+      },
+      {
+        "query": "corridor tube light broken at night",
+        "expected": "The tube light in the corridor does not turn on at night so the stairs are dark",
+        "top1": "The tube light in the corridor does not turn on at night so the stairs are dark",
+        "score": 0.7648,
+        "exact": true,
+        "topic": true,
+        "rank": 1
+      },
+      {
+        "query": "wifi keeps dropping in the evening",
+        "expected": "The wifi in building 4 disconnects every evening between 8 and 10 pm",
+        "top1": "The wifi in building 4 disconnects every evening between 8 and 10 pm",
+        "score": 0.7239,
+        "exact": true,
+        "topic": true,
+        "rank": 1
+      },
+      {
+        "query": "no internet in the study room",
+        "expected": "There is no internet in the study room since yesterday",
+        "top1": "There is no internet in the study room since yesterday",
+        "score": 0.9254,
+        "exact": true,
+        "topic": true,
+        "rank": 1
+      },
+      {
+        "query": "router red light no connection",
+        "expected": "The router on the third floor has a red light and nobody can connect",
+        "top1": "The router on the third floor has a red light and nobody can connect",
+        "score": 0.7627,
+        "exact": true,
+        "topic": true,
+        "rank": 1
+      },
+      {
+        "query": "ceiling dripping water flooding the bathroom",
+        "expected": "Water is leaking from the ceiling of the bathroom and flooding the floor",
+        "top1": "Water is leaking from the ceiling of the bathroom and flooding the floor",
+        "score": 0.8426,
+        "exact": true,
+        "topic": true,
+        "rank": 1
+      },
+      {
+        "query": "tap running and will not close",
+        "expected": "The tap in the washroom does not stop running",
+        "top1": "The tap in the washroom does not stop running",
+        "score": 0.7195,
+        "exact": true,
+        "topic": true,
+        "rank": 1
+      },
+      {
+        "query": "drain blocked standing dirty water",
+        "expected": "The shower drain is blocked and dirty water is standing in the cubicle",
+        "top1": "The shower drain is blocked and dirty water is standing in the cubicle",
+        "score": 0.7284,
+        "exact": true,
+        "topic": true,
+        "rank": 1
+      },
+      {
+        "query": "no water in building 2",
+        "expected": "There is no water supply in building 2 since this morning",
+        "top1": "There is no water supply in building 2 since this morning",
+        "score": 0.8917,
+        "exact": true,
+        "topic": true,
+        "rank": 1
+      },
+      {
+        "query": "bed frame cracked",
+        "expected": "The bed frame is cracked and the mattress falls through",
+        "top1": "The bed frame is cracked and the mattress falls through",
+        "score": 0.809,
+        "exact": true,
+        "topic": true,
+        "rank": 1
+      },
+      {
+        "query": "door lock broken cannot close",
+        "expected": "The dorm door lock is broken and the door does not close properly",
+        "top1": "The dorm door lock is broken and the door does not close properly",
+        "score": 0.79,
+        "exact": true,
+        "topic": true,
+        "rank": 1
+      },
+      {
+        "query": "bin not emptied bad smell",
+        "expected": "The garbage bin in the corridor has not been emptied for four days and it smells",
+        "top1": "The garbage bin in the corridor has not been emptied for four days and it smells",
+        "score": 0.7759,
+        "exact": true,
+        "topic": true,
+        "rank": 1
+      },
+      {
+        "query": "bathroom very dirty not cleaned",
+        "expected": "The shared bathroom on floor 3 is very dirty and nobody has cleaned it this week",
+        "top1": "The shared bathroom on floor 3 is very dirty and nobody has cleaned it this week",
+        "score": 0.7447,
+        "exact": true,
+        "topic": true,
+        "rank": 1
+      },
+      {
+        "query": "crack in the wall getting bigger",
+        "expected": "There is a long crack in the wall of room 401 and it is getting bigger",
+        "top1": "There is a long crack in the wall of room 401 and it is getting bigger",
+        "score": 0.6877,
+        "exact": true,
+        "topic": true,
+        "rank": 1
+      },
+      {
+        "query": "broken window glass wind coming in",
+        "expected": "The window glass in classroom 205 is broken and the wind comes in",
+        "top1": "The window glass in classroom 205 is broken and the wind comes in",
+        "score": 0.8268,
+        "exact": true,
+        "topic": true,
+        "rank": 1
+      },
+      {
+        "query": "projector will not start",
+        "expected": "The projector in classroom 106 does not turn on",
+        "top1": "The projector in classroom 106 does not turn on",
+        "score": 0.7552,
+        "exact": true,
+        "topic": true,
+        "rank": 1
+      },
+      {
+        "query": "microphone screeching noise",
+        "expected": "The microphone in the lecture hall produces loud noise during class",
+        "top1": "The microphone in the lecture hall produces loud noise during class",
+        "score": 0.6258,
+        "exact": true,
+        "topic": true,
+        "rank": 1
+      },
+      {
+        "query": "projector colour pink and dim",
+        "expected": "The projector image is pink and very dim",
+        "top1": "The projector image is pink and very dim",
+        "score": 0.9163,
+        "exact": true,
+        "topic": true,
+        "rank": 1
+      },
+      {
+        "query": "elevator stuck between floors",
+        "expected": "The elevator in building 1 stops between floors and the door takes long to open",
+        "top1": "The elevator in building 1 stops between floors and the door takes long to open",
+        "score": 0.6919,
+        "exact": true,
+        "topic": true,
+        "rank": 1
+      },
+      {
+        "query": "fire extinguisher expired",
+        "expected": "The fire extinguisher in the corridor has expired in 2024",
+        "top1": "The fire extinguisher in the corridor has expired in 2024",
+        "score": 0.7319,
+        "exact": true,
+        "topic": true,
+        "rank": 1
+      }
+    ]
+  }
+}
