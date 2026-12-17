@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="/assets/icon.svg" type="image/svg+xml" />
+    <title>GradeScope — A clearer learning outlook</title>
+    <link rel="stylesheet" href="/assets/style.css" />
+    <script defer src="/assets/app.js"></script>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="logo" aria-hidden="true">≋</span>GradeScope
+        </div>
+        <small
+          >STUDENT PERFORMANCE<br />Professional Training · Homework 5</small
+        >
+        <nav class="nav" aria-label="Workspace">
+          <a href="#workspace" aria-current="page">Performance estimate</a
+          ><a href="#evidence">Model evidence</a
+          ><a href="#method">Dataset & methodology</a
+          ><a href="/docs">API documentation</a>
+        </nav>
+        <footer>
+          <small
+            >A starting point for a conversation.<br />Never a measure of
+            potential.</small
+          >
+        </footer>
+      </aside>
+      <main class="main" id="workspace">
+        <div class="topbar">
+          <span>Learning workspace / Performance</span
+          ><span class="badge">Historical benchmark</span>
+        </div>
+        <header class="hero">
+          <div>
+            <p class="eyebrow">Learning, in perspective</p>
+            <h1>A clearer learning outlook.</h1>
+            <p>
+              Explore an estimated final mathematics grade using earlier grades
+              and study context. Grounded in data. Open about its limits.
+            </p>
+          </div>
+        </header>
+        <div class="grid">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Your learning snapshot</h2>
+                <small
+                  >Enter five values from the documented dataset scale.</small
+                >
+              </div>
+              <span class="badge">5 inputs</span>
+            </div>
+            <form id="predict-form">
+              <div class="fields">
+                <label
+                  >First-period grade<input
+                    name="G1"
+                    type="number"
+                    min="0"
+                    max="20"
+                    step="1"
+                    value="12"
+                    required
+                  /><small>G1 · 0–20 points</small></label
+                ><label
+                  >Second-period grade<input
+                    name="G2"
+                    type="number"
+                    min="0"
+                    max="20"
+                    step="1"
+                    value="13"
+                    required
+                  /><small>G2 · 0–20 points</small></label
+                ><label
+                  >Weekly study time<select name="studytime">
+                    <option value="1">Less than 2 hours</option>
+                    <option value="2" selected>2–5 hours</option>
+                    <option value="3">5–10 hours</option>
+                    <option value="4">More than 10 hours</option>
+                  </select></label
+                ><label
+                  >Past class failures<select name="failures">
+                    <option value="0">None</option>
+                    <option value="1">One</option>
+                    <option value="2">Two</option>
+                    <option value="3">Three</option>
+                  </select></label
+                ><label class="full"
+                  >One-way travel time<select name="traveltime">
+                    <option value="1">Less than 15 minutes</option>
+                    <option value="2">15–30 minutes</option>
+                    <option value="3">30–60 minutes</option>
+                    <option value="4">More than 60 minutes</option>
+                  </select></label
+                >
+              </div>
+              <div class="form-footer">
+                <small class="micro"
+                  >Inputs are used for this request.<br />No student profiles
+                  are saved.</small
+                ><button class="button" id="predict">
+                  Estimate final grade
+                </button>
+              </div>
+              <p class="error" id="error" role="alert"></p>
+            </form>
+          </section>
+          <section class="panel result-panel" aria-labelledby="result-title">
+            <p class="eyebrow">Your perspective</p>
+            <h2 id="result-title">Final grade estimate</h2>
+            <div aria-live="polite" aria-atomic="true">
+              <div class="score" id="score">—<span> / 20</span></div>
+              <p class="result-note" id="result-note">
+                Complete the snapshot and select “Estimate final grade” to see a
+                prediction from the trained model.
+              </p>
+            </div>
+            <div class="scale" id="scale" aria-hidden="true"></div>
+            <small>0 points <span style="float: right">20 points</span></small>
+            <div class="stat-row">
+              <div><small>Held-out MAE</small><strong id="mae">—</strong></div>
+              <div>
+                <small>Test records</small><strong id="test-count">—</strong>
+              </div>
+            </div>
+            <p class="notice">
+              This is an educational demonstration. An estimate is not a
+              guaranteed outcome, a diagnosis or a decision about a student.
+            </p>
+          </section>
+        </div>
+        <div class="bottom-grid">
+          <section class="panel" id="evidence">
+            <p class="eyebrow">Evidence, not a promise</p>
+            <h2>Real held-out results</h2>
+            <table class="model-table">
+              <caption class="sr-only">
+                Model test errors in grade points
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Model</th>
+                  <th scope="col">MAE</th>
+                  <th scope="col">RMSE</th>
+                </tr>
+              </thead>
+              <tbody id="metrics"></tbody>
+            </table>
+            <p class="micro" id="selection" style="margin-top: 16px">
+              Loading verified model details…
+            </p>
+          </section>
+          <section class="panel" id="method">
+            <p class="eyebrow">Know the boundaries</p>
+            <h2>A historical learning dataset</h2>
+            <p>
+              395 mathematics records from two Portuguese schools. The target is
+              the final-period grade, G3. G1 and G2 must already be available.
+            </p>
+            <p class="micro">
+              Training uses 316 records, with five-fold cross-validation for
+              model selection. The remaining 79 records are held out for
+              testing. This retrospective result does not establish accuracy for
+              current students or other schools.
+            </p>
+            <a
+              class="micro"
+              href="https://archive.ics.uci.edu/dataset/320/student+performance"
+              target="_blank"
+              rel="noopener"
+              >Dataset: UCI Student Performance · CC BY 4.0</a
+            >
+          </section>
+        </div>
+        <footer class="footer">
+          <span>GradeScope · Python, scikit-learn & FastAPI</span
+          ><span>Built to learn. Designed to explain.</span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

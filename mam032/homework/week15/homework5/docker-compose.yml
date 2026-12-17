@@ -1,0 +1,8 @@
+name: pt-hw5-gradescope
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8055:8000"
+    restart: unless-stopped
+    init: true

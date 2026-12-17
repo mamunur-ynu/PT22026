@@ -1,0 +1,53 @@
+{
+  "dataset": "UCI Student Performance, mathematics",
+  "source": "https://archive.ics.uci.edu/static/public/320/student+performance.zip",
+  "dataset_page": "https://archive.ics.uci.edu/dataset/320/student+performance",
+  "csv_sha256": "e47f9ee225e1ee6e69b7564e6dac7123e80b8486677fe111f351964cef5dec80",
+  "license": "CC BY 4.0",
+  "rows": 395,
+  "train_rows": 316,
+  "test_rows": 79,
+  "seed": 42,
+  "features": [
+    "G1",
+    "G2",
+    "studytime",
+    "failures",
+    "traveltime"
+  ],
+  "target": "G3",
+  "selected_model": "Ridge",
+  "selection": {
+    "Ridge": {
+      "cv_rmse": 1.8589209631316277,
+      "parameters": {
+        "ridge__alpha": 0.1
+      }
+    },
+    "Random Forest": {
+      "cv_rmse": 1.9159597019493642,
+      "parameters": {
+        "max_depth": null,
+        "min_samples_leaf": 6,
+        "n_estimators": 160
+      }
+    }
+  },
+  "test": {
+    "Ridge": {
+      "mae": 1.2702361703052385,
+      "rmse": 2.1199654042903444
+    },
+    "Mean baseline": {
+      "mae": 3.64585002403461,
+      "rmse": 4.550180652162387
+    }
+  },
+  "evaluation": "Random 80/20 holdout; five-fold CV on training rows only; predictions clipped to 0\u201320.",
+  "limitations": [
+    "Retrospective records from two Portuguese schools; not validated for current local students.",
+    "G1 and G2 must already be available. This is not a before-term or causal prediction.",
+    "Questionnaire features are historical snapshots; prospective timing was not validated.",
+    "No student identifiers or sensitive demographic fields are model inputs."
+  ]
+}
