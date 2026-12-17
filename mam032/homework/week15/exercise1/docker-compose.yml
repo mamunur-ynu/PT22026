@@ -1,0 +1,6 @@
+name: pt-ex1-portfolio
+services:
+  website:
+    build: .
+    ports: ["127.0.0.1:8011:80"]
+    restart: unless-stopped

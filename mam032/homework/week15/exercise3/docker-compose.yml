@@ -1,0 +1,41 @@
+name: pt-ex3-studentdesk
+services:
+  app:
+    build: .
+    ports: ["127.0.0.1:8033:80"]
+    environment:
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:-studentdesk}
+      DB_USER: ${DB_USER:-studentdesk}
+      DB_PASSWORD: ${DB_PASSWORD:?Run setup_local.py}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [students]
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1/api/health') === false ? 1 : 0);"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-studentdesk}
+      MYSQL_USER: ${DB_USER:-studentdesk}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Run setup_local.py}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Run setup_local.py}
+    volumes:
+      - student_data:/var/lib/mysql
+      - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    networks: [students]
+    restart: unless-stopped
+networks:
+  students:
+volumes:
+  student_data:

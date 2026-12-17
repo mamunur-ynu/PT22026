@@ -1,0 +1,48 @@
+name: pt-ex2-wordpress
+services:
+  wordpress:
+    build: .
+    ports: ["127.0.0.1:8022:80"]
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: ${DB_USER:-wordpress}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD:?Run setup_local.py}
+      WORDPRESS_DB_NAME: ${DB_NAME:-wordpress}
+      WP_ADMIN_USER: ${WP_ADMIN_USER:-student_admin}
+      WP_ADMIN_PASSWORD: ${WP_ADMIN_PASSWORD:?Run setup_local.py}
+      WP_SITE_URL: http://127.0.0.1:8022
+      WORDPRESS_CONFIG_EXTRA: |
+        define('DISABLE_WP_CRON', true);
+        define('AUTOMATIC_UPDATER_DISABLED', true);
+        define('WP_ENVIRONMENT_TYPE', 'local');
+    volumes: ["wordpress_data:/var/www/html"]
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [site]
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1/wp-login.php') === false ? 1 : 0);"]
+      interval: 8s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-wordpress}
+      MYSQL_USER: ${DB_USER:-wordpress}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Run setup_local.py}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Run setup_local.py}
+    volumes: ["mysql_data:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    networks: [site]
+    restart: unless-stopped
+networks:
+  site:
+volumes:
+  wordpress_data:
+  mysql_data:

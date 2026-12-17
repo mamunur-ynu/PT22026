@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>StudentDesk — Student records, clearly organized</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+    <style>
+      .records {
+        overflow-x: auto;
+      }
+      .records table {
+        width: 100%;
+        min-width: 760px;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      .records th,
+      .records td {
+        text-align: left;
+        border-bottom: 1px solid #d6e0ec;
+        padding: 16px 12px;
+      }
+      .records th {
+        font-size: 12px;
+        color: #566984;
+      }
+      .records td strong {
+        display: block;
+      }
+      .records td small {
+        font-size: 12px;
+        color: #566984;
+      }
+      .records button {
+        min-height: 38px;
+        border: 1px solid #a8b8d0;
+        border-radius: 7px;
+        padding: 8px 12px;
+        background: white;
+        color: #314e6c;
+      }
+    </style>
+  </head>
+  <body class="task-app">
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="logo" aria-hidden="true">S</span>StudentDesk
+        </div>
+        <small>STUDENT RECORDS<br />Professional Training · Exercise 3</small>
+        <nav class="nav" aria-label="Workspace">
+          <a href="#records" aria-current="page">Student directory</a
+          ><a href="/api/health">Database connection</a>
+        </nav>
+        <footer>
+          <small
+            >PHP / Apache + MySQL<br />Separate containers. Persistent
+            records.</small
+          >
+        </footer>
+      </aside>
+      <main class="main">
+        <div class="topbar">
+          <span>Workspace / Student directory</span
+          ><span class="badge" id="health">Connecting…</span>
+        </div>
+        <header class="hero">
+          <div>
+            <p class="eyebrow">A little structure goes a long way</p>
+            <h1>Student records, clearly organized.</h1>
+            <p>
+              Add, view and update student information in one simple workspace.
+            </p>
+          </div>
+          <button class="button" id="new-student">＋ Add student</button>
+        </header>
+        <div class="toolbar">
+          <label class="search"
+            >Search students<input
+              id="search"
+              type="search"
+              placeholder="Name, student code or program…"
+              maxlength="120" /></label
+          ><span class="badge" id="total">— records</span>
+        </div>
+        <p class="notice">
+          Local learning workspace. The DEMO records are fictional; use
+          synthetic data only.
+        </p>
+        <p class="error" id="error" role="alert"></p>
+        <section
+          class="panel records"
+          id="records"
+          aria-label="Student records"
+        >
+          <table>
+            <caption class="sr-only">
+              Registered students
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Student</th>
+                <th scope="col">Student code</th>
+                <th scope="col">Program</th>
+                <th scope="col">Year</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <p class="micro" id="result-count" aria-live="polite"></p>
+        </section>
+        <footer class="footer">
+          <span>StudentDesk · PHP, PDO & MySQL</span
+          ><span>Exercise 3 · Docker Compose</span>
+        </footer>
+      </main>
+    </div>
+    <dialog id="student-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-header">
+        <h2 id="dialog-title">Add a student</h2>
+        <button class="close" id="close" aria-label="Close student dialog">
+          ×
+        </button>
+      </div>
+      <form id="student-form">
+        <div class="fields">
+          <label
+            >Student code<input
+              name="student_code"
+              maxlength="20"
+              pattern="[A-Za-z0-9-]{3,20}"
+              required
+              placeholder="DEMO-104" /></label
+          ><label>Full name<input name="name" maxlength="80" required /></label
+          ><label class="full"
+            >Email<input
+              name="email"
+              type="email"
+              maxlength="120"
+              required /></label
+          ><label>Program<input name="program" maxlength="80" required /></label
+          ><label
+            >Study year<select name="study_year" aria-label="Study year">
+              <option value="1">Year 1</option>
+              <option value="2">Year 2</option>
+              <option value="3">Year 3</option>
+              <option value="4">Year 4</option>
+              <option value="5">Year 5</option>
+              <option value="6">Year 6</option>
+            </select></label
+          >
+        </div>
+        <p class="error" id="form-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button type="button" class="button danger" id="delete" hidden>
+            Delete student</button
+          ><button type="button" class="button secondary" id="cancel">
+            Cancel</button
+          ><button class="button" id="save">Save student</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="delete-dialog" aria-labelledby="delete-title">
+      <h2 id="delete-title">Delete this student?</h2>
+      <p>This permanently removes the local record.</p>
+      <p id="delete-error" role="alert" class="error"></p>
+      <div class="dialog-actions">
+        <button id="keep" class="button secondary">Keep record</button
+        ><button id="confirm-delete" class="button danger">
+          Delete permanently
+        </button>
+      </div>
+    </dialog>
+  </body>
+</html>

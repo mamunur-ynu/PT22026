@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mamunur Rashid — Learning by building</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="wordmark" href="#home">MR<span> / STUDENT PORTFOLIO</span></a
+      ><button id="menu" aria-expanded="false" aria-controls="navigation">
+        Menu
+      </button>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#about">About</a
+        ><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" id="home">
+        <div>
+          <p class="eyebrow">Mamunur Rashid · Software engineering student</p>
+          <h1>Learning by<br />building <em>things.</em></h1>
+          <p class="intro">
+            Thoughtful interfaces, useful applications and the systems that
+            connect them. A collection of projects from my learning journey.
+          </p>
+          <a class="primary" href="#projects">Explore my projects</a>
+        </div>
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 420 420">
+            <defs>
+              <linearGradient id="g" x2="1" y2="1">
+                <stop stop-color="#42c99b" />
+                <stop offset="1" stop-color="#175b62" />
+              </linearGradient>
+            </defs>
+            <circle cx="210" cy="210" r="172" fill="none" stroke="#bed5ce" />
+            <circle
+              cx="210"
+              cy="210"
+              r="125"
+              fill="none"
+              stroke="#bed5ce"
+              stroke-dasharray="3 9"
+            />
+            <rect
+              x="92"
+              y="114"
+              width="236"
+              height="192"
+              rx="26"
+              fill="url(#g)"
+              transform="rotate(-12 210 210)"
+            />
+            <path
+              d="m164 172-35 38 35 38m92-76 35 38-35 38m-32-89-29 102"
+              fill="none"
+              stroke="#effff8"
+              stroke-width="9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="346" cy="98" r="17" fill="#edbc75" />
+          </svg>
+          <div class="art-label">Curiosity → Code → Understanding</div>
+        </div>
+      </section>
+      <section class="about" id="about">
+        <p class="eyebrow">The person behind the projects</p>
+        <div class="split">
+          <h2>Small steps.<br />Real understanding.</h2>
+          <div>
+            <p>
+              I am a software engineering student learning how to turn ideas
+              into working applications. My coursework explores Python, web
+              development, machine learning and containerization.
+            </p>
+            <p>
+              I focus on clean interfaces, reproducible setups and being able to
+              explain how my code works. These are student learning projects,
+              with their scope and limitations documented.
+            </p>
+            <div class="chips">
+              <span>Python</span><span>HTML / CSS / JavaScript</span
+              ><span>Docker</span><span>SQL</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="projects">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Selected coursework</p>
+            <h2>Built to learn.<br />Made to work.</h2>
+          </div>
+          <div class="filters" role="group" aria-label="Filter projects">
+            <button aria-pressed="true" data-filter="all">All</button
+            ><button aria-pressed="false" data-filter="ml">
+              Machine learning</button
+            ><button aria-pressed="false" data-filter="web">
+              Web applications
+            </button>
+          </div>
+        </div>
+        <div class="projects">
+          <article data-category="ml">
+            <span class="index">ENERGY / PYTHON</span>
+            <h3>EcoWatt AI</h3>
+            <p>
+              A Streamlit workspace for exploring electricity use and comparing
+              24-hour forecasting models.
+            </p>
+            <small>Python · scikit-learn · Streamlit</small>
+          </article>
+          <article data-category="web">
+            <span class="index">DATA / GRADIO</span>
+            <h3>DataLens</h3>
+            <p>
+              Audit CSV quality, preview selected changes and export a cleaned
+              dataset with a transparent report.
+            </p>
+            <small>Gradio · pandas · Plotly</small>
+          </article>
+          <article data-category="ml">
+            <span class="index">EDUCATION / DOCKER</span>
+            <h3>GradeScope</h3>
+            <p>
+              A historical mathematics-grade prediction benchmark with clear
+              inputs and honest model evaluation.
+            </p>
+            <small>FastAPI · Ridge regression · Docker</small>
+          </article>
+          <article data-category="web">
+            <span class="index">PRODUCTIVITY / CONTAINERS</span>
+            <h3>FlowDesk</h3>
+            <p>
+              A task workspace built with a separate frontend, REST API and
+              persistent PostgreSQL database.
+            </p>
+            <small>JavaScript · FastAPI · PostgreSQL</small>
+          </article>
+        </div>
+        <p id="filter-status" class="micro" aria-live="polite">
+          Showing 4 projects.
+        </p>
+      </section>
+      <section class="contact" id="contact">
+        <div>
+          <p class="eyebrow">Let’s start with an idea</p>
+          <h2>Good things begin<br />with a conversation.</h2>
+          <p>
+            This local portfolio does not publish private contact details. Use
+            the message composer to prepare a draft for sharing through your own
+            contact channel.
+          </p>
+        </div>
+        <form id="contact-form">
+          <label
+            >Your name<input
+              id="contact-name"
+              maxlength="80"
+              required
+              autocomplete="name" /></label
+          ><label
+            >Your message<textarea
+              id="contact-message"
+              rows="4"
+              maxlength="1000"
+              required
+            ></textarea></label
+          ><button class="primary">Prepare message draft</button>
+          <p class="micro">Local draft only. This form does not send email.</p>
+          <output id="draft" aria-live="polite"></output>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <span>Mamunur Rashid · Student portfolio</span
+      ><span>Exercise 1 · Served by Nginx in Docker</span>
+    </footer>
+  </body>
+</html>
