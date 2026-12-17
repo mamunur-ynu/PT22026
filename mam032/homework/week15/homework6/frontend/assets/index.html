@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <title>FlowDesk — Space to get things done</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body class="task-app">
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="logo" aria-hidden="true">▧</span>FlowDesk
+        </div>
+        <small
+          >YOUR PERSONAL WORKSPACE<br />Professional Training · Homework
+          6</small
+        >
+        <nav class="nav" aria-label="Workspace">
+          <a href="#board" aria-current="page">Project board</a
+          ><a href="/api/docs" target="_blank" rel="noopener"
+            >API documentation</a
+          ><a href="/api/health" target="_blank" rel="noopener"
+            >Service health</a
+          >
+        </nav>
+        <footer>
+          <small
+            >Make room for meaningful work.<br />One clear next step at a
+            time.</small
+          >
+        </footer>
+      </aside>
+      <main class="main">
+        <div class="topbar">
+          <span>Workspace / Project board</span
+          ><span class="badge" id="health">Connecting…</span>
+        </div>
+        <header class="hero">
+          <div>
+            <p class="eyebrow">A little clarity. A lot of progress.</p>
+            <h1>Space to get things done.</h1>
+            <p>
+              Capture the next step, keep priorities visible and move work
+              forward.
+            </p>
+          </div>
+          <button class="button" id="new-task">＋ New task</button>
+        </header>
+        <div class="task-stats" aria-label="Task totals">
+          <section class="panel">
+            <small class="micro">To do</small><strong id="todo-count">—</strong>
+          </section>
+          <section class="panel">
+            <small class="micro">In progress</small
+            ><strong id="doing-count">—</strong>
+          </section>
+          <section class="panel">
+            <small class="micro">Completed</small
+            ><strong id="done-count">—</strong>
+          </section>
+        </div>
+        <div class="toolbar">
+          <label class="search"
+            ><span class="sr-only">Search tasks</span
+            ><input
+              id="search"
+              type="search"
+              maxlength="120"
+              placeholder="Search your tasks…"
+          /></label>
+          <div class="tabs" role="group" aria-label="Filter tasks">
+            <button class="filter active" data-status="all" aria-pressed="true">
+              All tasks</button
+            ><button class="filter" data-status="todo" aria-pressed="false">
+              To do</button
+            ><button class="filter" data-status="doing" aria-pressed="false">
+              In progress</button
+            ><button class="filter" data-status="done" aria-pressed="false">
+              Completed
+            </button>
+          </div>
+        </div>
+        <p class="error" id="error" role="alert"></p>
+        <p class="micro" id="result-summary" aria-live="polite"></p>
+        <div class="board" id="board">
+          <section class="lane">
+            <h2 class="lane-head">
+              <span>To do</span><span aria-hidden="true">○</span>
+            </h2>
+            <div id="todo"></div>
+          </section>
+          <section class="lane">
+            <h2 class="lane-head">
+              <span>In progress</span><span aria-hidden="true">◐</span>
+            </h2>
+            <div id="doing"></div>
+          </section>
+          <section class="lane">
+            <h2 class="lane-head">
+              <span>Completed</span><span aria-hidden="true">✓</span>
+            </h2>
+            <div id="done"></div>
+          </section>
+        </div>
+        <footer class="footer">
+          <span>FlowDesk · HTML/JS frontend, FastAPI backend, PostgreSQL</span
+          ><span
+            >Local learning workspace · Data persists in a Docker volume</span
+          >
+        </footer>
+      </main>
+    </div>
+    <dialog id="task-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-header">
+        <h2 id="dialog-title">Create a task</h2>
+        <button
+          type="button"
+          class="close"
+          id="close-dialog"
+          aria-label="Close task dialog"
+        >
+          ×
+        </button>
+      </div>
+      <form id="task-form">
+        <div class="fields">
+          <label class="full"
+            >Task title<input
+              name="title"
+              maxlength="120"
+              required
+              placeholder="What needs to happen?" /></label
+          ><label class="full"
+            >Description<textarea
+              name="description"
+              maxlength="2000"
+              placeholder="Add a little context…"
+            ></textarea></label
+          ><label
+            >Status<select name="status" aria-label="Status">
+              <option value="todo">To do</option>
+              <option value="doing">In progress</option>
+              <option value="done">Completed</option>
+            </select></label
+          ><label
+            >Priority<select name="priority" aria-label="Priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select></label
+          ><label class="full"
+            >Due date <small>Optional</small><input name="due_date" type="date"
+          /></label>
+        </div>
+        <p id="dialog-error" class="error" role="alert"></p>
+        <div class="dialog-actions">
+          <button type="button" class="button danger" id="delete-task" hidden>
+            Delete task</button
+          ><button type="button" class="button secondary" id="cancel">
+            Cancel</button
+          ><button class="button" id="save-task">Save task</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="delete-dialog" aria-labelledby="delete-heading">
+      <h2 id="delete-heading">Delete this task?</h2>
+      <p>
+        This removes the task from the workspace. This action cannot be undone.
+      </p>
+      <p class="error" id="delete-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button class="button secondary" id="keep-task">Keep task</button
+        ><button class="button danger" id="confirm-delete">
+          Delete permanently
+        </button>
+      </div>
+    </dialog>
+  </body>
+</html>
